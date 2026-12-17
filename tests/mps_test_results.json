@@ -1,0 +1,99 @@
+{
+  "environment": {
+    "python_version": "3.12.14",
+    "torch_version": "2.14.0",
+    "platform": "macOS-15.5-arm64-arm-64bit",
+    "processor": "arm",
+    "mps_built": true,
+    "mps_available": true
+  },
+  "weights": {
+    "tryon_model": {
+      "path": "/Users/soumyasharma.1/TwinFit/fashn-vton-1.5/weights/model.safetensors",
+      "exists": true,
+      "size_mb": 1853.63
+    },
+    "dwpose_yolox": {
+      "path": "/Users/soumyasharma.1/TwinFit/fashn-vton-1.5/weights/dwpose/yolox_l.onnx",
+      "exists": true,
+      "size_mb": 206.71
+    },
+    "dwpose_pose": {
+      "path": "/Users/soumyasharma.1/TwinFit/fashn-vton-1.5/weights/dwpose/dw-ll_ucoco_384.onnx",
+      "exists": true,
+      "size_mb": 128.17
+    }
+  },
+  "pipeline_loading": {
+    "success": true,
+    "load_time_seconds": 16.38,
+    "pipeline_device": "mps",
+    "inference_dtype": "torch.float32"
+  },
+  "device_placement": {
+    "tryon_total_parameters": 971813808,
+    "tryon_params_on_mps": 971813808,
+    "tryon_params_on_cpu": 0,
+    "tryon_param_dtypes": [
+      "torch.float32"
+    ],
+    "tryon_buffer_devices": [
+      "mps:0"
+    ],
+    "dwpose_det_providers": [
+      "CPUExecutionProvider"
+    ],
+    "dwpose_pose_providers": [
+      "CPUExecutionProvider"
+    ],
+    "human_parser_device": "cpu"
+  },
+  "controlled_mps_op": {
+    "success": true,
+    "matmul_shape": [
+      64,
+      64
+    ],
+    "sdpa_shape": [
+      2,
+      4,
+      16,
+      32
+    ],
+    "device": "mps:0",
+    "dtype": "torch.float32",
+    "elapsed_seconds": 0.1822
+  },
+  "model_forward_op": {
+    "success": false,
+    "error_type": "TypeError",
+    "error_message": "Cannot convert a MPS Tensor to float64 dtype as the MPS framework doesn't support float64. Please use float32 instead.",
+    "traceback": "Traceback (most recent call last):\n  File \"/Users/soumyasharma.1/TwinFit/fashn-vton-1.5/tests/test_mps_compatibility.py\", line 287, in run_mps_compatibility_test\n    out = pipeline.tryon_model(\n          ^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/soumyasharma.1/TwinFit/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py\", line 1783, in _wrapped_call_impl\n    return self._call_impl(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/soumyasharma.1/TwinFit/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py\", line 1794, in _call_impl\n    return forward_call(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/soumyasharma.1/TwinFit/fashn-vton-1.5/src/fashn_vton/tryon_mmdit.py\", line 529, in forward\n    x_pe = self.pe_embedder(x_ids)\n           ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/soumyasharma.1/TwinFit/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py\", line 1783, in _wrapped_call_impl\n    return self._call_impl(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/soumyasharma.1/TwinFit/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py\", line 1794, in _call_impl\n    return forward_call(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/soumyasharma.1/TwinFit/fashn-vton-1.5/src/fashn_vton/tryon_mmdit.py\", line 61, in forward\n    [rope(ids[..., i], self.axes_dim[i], self.theta) for i in range(n_axes)],\n     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/soumyasharma.1/TwinFit/fashn-vton-1.5/src/fashn_vton/tryon_mmdit.py\", line 35, in rope\n    scale = torch.arange(0, dim, 2, dtype=torch.float64, device=pos.device) / dim\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: Cannot convert a MPS Tensor to float64 dtype as the MPS framework doesn't support float64. Please use float32 instead.\n"
+  },
+  "resources": {
+    "before_load": {
+      "rss_mb": 196.91,
+      "mps_allocated_mb": 0.0
+    },
+    "after_load": {
+      "rss_mb": 2925.73,
+      "rss_delta_mb": 2728.83,
+      "mps_allocated_mb": 3734.27,
+      "mps_driver_mb": 4136.38
+    },
+    "end": {
+      "rss_mb": 2925.73,
+      "mps_allocated_mb": 3755.63,
+      "mps_driver_mb": 4142.62
+    }
+  },
+  "phase_e_checklist": {
+    "1_mps_available_pytorch": true,
+    "2_pipeline_initialized_mps": true,
+    "3_tryon_model_resident_on_mps": true,
+    "4_dwpose_on_cpu": true,
+    "5_human_parser_on_cpu": true,
+    "6_model_computation_executed_on_mps": false
+  },
+  "overall_status": "PARTIAL PASS"
+}
