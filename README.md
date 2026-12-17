@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # FASHN VTON v1.5: Efficient Maskless Virtual Try-On in Pixel Space
 
 <div align="center">
@@ -136,3 +137,6 @@ Apache-2.0. See [LICENSE](LICENSE) for details.
 - [YOLOX](https://github.com/Megvii-BaseDetection/YOLOX) (Apache-2.0)
 - [fashn-human-parser](https://github.com/fashn-AI/fashn-human-parser) ([License](https://github.com/fashn-AI/fashn-human-parser?tab=readme-ov-file#license))
 
+=======
+# twinfit
+>>>>>>> 8e45ca1937d2037de83bed725d6700829e2b2a67
